@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IRON FORGE FITNESS | Build Your Strongest Version</title>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;600;900&display=swap"
+        rel="stylesheet">
+
+    <a href="https://wa.me/923XXXXXXXXX" target="_blank" class="whatsapp-float">
+
+        <i class="fab fa-whatsapp"></i>
+
+    </a>
+
+    <style>
+        :root {
+
+            --primary: #ff0000;
+
+            --primary-glow: rgba(255, 0, 0, 0.6);
+
+            --bg-dark: #0a0a0a;
+
+            --bg-card: #141414;
+
+            --text-light: #ffffff;
+
+            --text-dim: #a0a0a0;
+
+            --glass: rgba(255, 255, 255, 0.05);
+
+            --border-glass: rgba(255, 255, 255, 0.1);
+
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        }
+
+
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            cursor: none;
+
+            /* Custom cursor active */
+
+        }
+
+
+
+        body {
+
+            background-color: var(--bg-dark);
+
+            color: var(--text-light);
+
+            font-family: 'Inter', sans-serif;
+
+            overflow-x: hidden;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        h1,
+
+        h2,
+
+        h3,
+
+        .logo {
+
+            font-family: 'Syncopate', sans-serif;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+        }
+
+
+
+        /* --- Custom Cursor --- */
+
+        #cursor {
+
+            position: fixed;
+
+            width: 10px;
+
+            height: 10px;
+
+            background: var(--primary);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 9999;
+
+            mix-blend-mode: difference;
+
+        }
+
+
+
+        #cursor-follower {
+
+            position: fixed;
+
+            width: 40px;
+
+            height: 40px;
+
+            border: 2px solid var(--primary);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 9998;
+
+            transition: transform 0.1s ease-out;
+
+        }
+
+
+
+        .whatsapp-float {
+
+            position: fixed;
+
+            bottom: 20px;
+
+            right: 20px;
+
+            background: #25D366;
+
+            color: #fff;
+
+            font-size: 24px;
+
+            padding: 15px;
+
+            border-radius: 50%;
+
+            z-index: 999;
+
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+
+        }
+
+
+
+        /* --- Preloader --- */
+
+        #preloader {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: #000;
+
+            z-index: 10000;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-direction: column;
+
+        }
+
+
+
+        .loader-bar {
+
+            width: 200px;
+
+            height: 2px;
+
+            background: var(--bg-card);
+
+            margin-top: 20px;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .loader-progress {
+
+            position: absolute;
+
+            width: 0%;
+
+            height: 100%;
+
+            background: var(--primary);
+
+            box-shadow: 0 0 15px var(--primary-glow);
+
+        }
+
+
+
+        /* --- Navigation --- */
+
+        nav {
+
+            position: fixed;
+
+            top: 0;
+
+            width: 100%;
+
+            padding: 30px 10%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            z-index: 1000;
+
+            transition: var(--transition);
+
+        }
+
+
+
+        nav.scrolled {
+
+            padding: 15px 10%;
+
+            background: rgba(10, 10, 10, 0.95);
+
+            backdrop-filter: blur(10px);
+
+            border-bottom: 1px solid var(--border-glass);
+
+        }
+
+
+
+        .logo {
+
+            font-size: 1.5rem;
+
+            font-weight: 700;
+
+            color: #fff;
+
+            text-decoration: none;
+
+        }
+
+
+
+        .logo span {
+
+            color: var(--primary);
+
+        }
+
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 40px;
+
+            list-style: none;
+
+        }
+
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: var(--text-dim);
+
+            font-size: 0.8rem;
+
+            font-weight: 600;
+
+            transition: var(--transition);
+
+            position: relative;
+
+        }
+
+
+
+        .nav-links a:hover,
+
+        .nav-links a.active {
+
+            color: #fff;
+
+        }
+
+
+
+        .nav-links a::after {
+
+            content: '';
+
+            position: absolute;
+
+            bottom: -5px;
+
+            left: 0;
+
+            width: 0;
+
+            height: 2px;
+
+            background: var(--primary);
+
+            transition: var(--transition);
+
+        }
+
+
+
+        .nav-links a:hover::after {
+
+            width: 100%;
+
+        }
+
+
+
+        /* --- Hero Section --- */
+
+        .hero {
+
+            height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .hero-video {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            opacity: 0.5;
+
+            z-index: -1;
+
+        }
+
+
+
+        .hero-content h1 {
+
+            font-size: clamp(3rem, 10vw, 7rem);
+
+            margin-bottom: 20px;
+
+            line-height: 1;
+
+        }
+
+
+
+        .hero-content p {
+
+            color: var(--text-dim);
+
+            max-width: 600px;
+
+            margin: 0 auto 40px;
+
+            font-size: 1.2rem;
+
+        }
+
+
+
+        .btn-main {
+
+            padding: 18px 45px;
+
+            background: var(--primary);
+
+            color: #fff;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            border-radius: 4px;
+
+            position: relative;
+
+            display: inline-block;
+
+            overflow: hidden;
+
+            transition: var(--transition);
+
+            box-shadow: 0 0 20px var(--primary-glow);
+
+        }
+
+
+
+        .btn-main:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 0 40px var(--primary-glow);
+
+        }
+
+
+
+        /* --- Sections General --- */
+
+        section {
+
+            padding: 120px 10%;
+
+            position: relative;
+
+        }
+
+
+
+        .section-title {
+
+            margin-bottom: 80px;
+
+            text-align: center;
+
+        }
+
+
+
+        .section-title h2 {
+
+            font-size: 3rem;
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        .section-title .accent {
+
+            color: var(--primary);
+
+        }
+
+
+
+        /* --- Programs Grid --- */
+
+        .filter-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            margin-bottom: 50px;
+
+        }
+
+
+
+        .filter-btn {
+
+            background: transparent;
+
+            border: 1px solid var(--border-glass);
+
+            color: var(--text-dim);
+
+            padding: 10px 25px;
+
+            cursor: pointer;
+
+            transition: var(--transition);
+
+        }
+
+
+
+        .filter-btn.active,
+
+        .filter-btn:hover {
+
+            background: var(--primary);
+
+            color: #fff;
+
+            border-color: var(--primary);
+
+        }
+
+
+
+        .programs-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 30px;
+
+        }
+
+
+
+        .program-card {
+
+            background: var(--bg-card);
+
+            border: 1px solid var(--border-glass);
+
+            border-radius: 15px;
+
+            padding: 40px;
+
+            transition: var(--transition);
+
+            position: relative;
+
+            overflow: hidden;
+
+            transform-style: preserve-3d;
+
+        }
+
+
+
+        .program-card::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: radial-gradient(circle at var(--x) var(--y), rgba(255, 0, 0, 0.15) 0%, transparent 50%);
+
+            opacity: 0;
+
+            transition: opacity 0.3s;
+
+        }
+
+
+
+        .program-card:hover::before {
+
+            opacity: 1;
+
+        }
+
+
+
+        .program-card i {
+
+            font-size: 3rem;
+
+            color: var(--primary);
+
+            margin-bottom: 25px;
+
+        }
+
+
+
+        .program-card h3 {
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        .program-card p {
+
+            color: var(--text-dim);
+
+            font-size: 0.9rem;
+
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            /* Light overlay taake text blocky na lage */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            /* Perfect centering */
+            object-fit: cover;
+            opacity: 0.5;
+            /* Isay aap apni pasand ke mutabiq adjust kar sakte hain */
+            filter: grayscale(30%) brightness(70%);
+            /* Gym vibe ke liye */
+        }
+
+
+        /* --- Pricing Toggle --- */
+
+        .toggle-container {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .switch {
+
+            width: 60px;
+
+            height: 30px;
+
+            background: var(--bg-card);
+
+            border-radius: 30px;
+
+            position: relative;
+
+            cursor: pointer;
+
+            border: 1px solid var(--border-glass);
+
+        }
+
+
+
+        .switch .circle {
+
+            width: 24px;
+
+            height: 24px;
+
+            background: var(--primary);
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            top: 2px;
+
+            left: 3px;
+
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        }
+
+
+
+        .switch.active .circle {
+
+            left: 31px;
+
+        }
+
+
+
+        .pricing-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+            gap: 40px;
+
+        }
+
+
+
+        .price-card {
+
+            background: var(--bg-card);
+
+            padding: 60px 40px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            border: 1px solid var(--border-glass);
+
+            transition: var(--transition);
+
+        }
+
+
+
+        .price-card.popular {
+
+            border: 2px solid var(--primary);
+
+            transform: scale(1.05);
+
+            background: linear-gradient(145deg, #141414, #1a1a1a);
+
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+        }
+
+
+
+        .price-card .amount {
+
+            font-size: 4rem;
+
+            font-weight: 900;
+
+            margin: 20px 0;
+
+        }
+
+
+
+        .price-card .amount span {
+
+            font-size: 1rem;
+
+            color: var(--text-dim);
+
+        }
+
+
+
+        /* --- Contact --- */
+
+        .contact-container {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1.5fr;
+
+            gap: 50px;
+
+            background: var(--bg-card);
+
+            padding: 50px;
+
+            border-radius: 20px;
+
+        }
+
+
+
+        .form-group {
+
+            position: relative;
+
+            margin-bottom: 30px;
+
+        }
+
+
+
+        input,
+
+        textarea {
+
+            width: 100%;
+
+            background: transparent;
+
+            border: none;
+
+            border-bottom: 1px solid var(--border-glass);
+
+            padding: 15px 0;
+
+            color: #fff;
+
+            outline: none;
+
+            font-size: 1rem;
+
+        }
+
+
+
+        .form-group label {
+
+            position: absolute;
+
+            top: 15px;
+
+            left: 0;
+
+            color: var(--text-dim);
+
+            pointer-events: none;
+
+            transition: 0.3s;
+
+        }
+
+
+
+        input:focus~label,
+
+        input:valid~label {
+
+            top: -10px;
+
+            font-size: 0.7rem;
+
+            color: var(--primary);
+
+        }
+
+
+
+        /* --- Responsive --- */
+
+        @media (max-width: 768px) {
+
+            .nav-links {
+
+                display: none;
+
+            }
+
+
+
+            .hero-content h1 {
+
+                font-size: 3.5rem;
+
+            }
+
+
+
+            .contact-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+
+        /* Ripples */
+
+        .ripple {
+
+            position: absolute;
+
+            background: rgba(255, 255, 255, 0.3);
+
+            border-radius: 50%;
+
+            transform: scale(0);
+
+            animation: ripple-effect 0.6s linear;
+
+            pointer-events: none;
+
+        }
+
+
+
+        @keyframes ripple-effect {
+
+            to {
+
+                transform: scale(4);
+
+                opacity: 0;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+
+    <div id="cursor"></div>
+
+    <div id="cursor-follower"></div>
+
+
+
+    <div id="preloader">
+
+        <h2 class="logo">IRON <span>FORGE</span></h2>
+
+        <div class="loader-bar">
+
+            <div class="loader-progress"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <nav id="navbar">
+
+        <a href="#" class="logo">IRON <span>FORGE</span></a>
+
+        <ul class="nav-links">
+
+            <li><a href="#hero" class="active">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#programs">Programs</a></li>
+
+            <li><a href="#pricing">Membership</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+        <a href="#contact" class="btn-main" style="padding: 10px 25px; font-size: 0.7rem;">Join Now</a>
+
+    </nav>
+
+    <section class="hero" id="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="gym int.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="hero-content">
+            <h1 class="stagger-up">BUILD YOUR<br><span style="color:var(--primary)">STRONGEST</span> SELF</h1>
+            <p class="stagger-up">Premium equipment, elite trainers, and a community dedicated to absolute performance.
+                Start your journey today.</p>
+            <div class="stagger-up">
+                <a href="#programs" class="btn-main magnetic">Explore Programs <i class="fas fa-arrow-right"
+                        style="margin-left: 10px;"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" style="background: #000; padding: 60px 10%;">
+
+        <div class="programs-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+
+            <div class="stat-item" style="text-align: center;">
+
+                <h2 class="counter" data-target="500">0</h2>
+
+                <p style="color: var(--primary);">Members</p>
+
+            </div>
+
+            <div class="stat-item" style="text-align: center;">
+
+                <h2 class="counter" data-target="24">0</h2>
+
+                <p style="color: var(--primary);">Elite Trainers</p>
+
+            </div>
+
+            <div class="stat-item" style="text-align: center;">
+
+                <h2 class="counter" data-target="150">0</h2>
+
+                <p style="color: var(--primary);">Success Stories</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="programs">
+
+        <div class="section-title">
+
+            <h2>Our <span class="accent">Programs</span></h2>
+
+            <p>Tailored training for every fitness objective.</p>
+
+        </div>
+
+
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="all">All</button>
+
+            <button class="filter-btn" data-filter="power">Power</button>
+
+            <button class="filter-btn" data-filter="stamina">Stamina</button>
+
+            <button class="filter-btn" data-filter="beginner">Beginner</button>
+
+        </div>
+
+
+
+        <div class="programs-grid" id="program-container">
+
+            <div class="program-card" data-category="power" data-tilt>
+
+                <i class="fas fa-dumbbell"></i>
+
+                <h3>Maximum Bulking</h3>
+
+                <p>Heavy compound movements designed to pack on serious muscle mass and raw power.</p>
+
+            </div>
+
+            <div class="program-card" data-category="stamina" data-tilt>
+
+                <i class="fas fa-running"></i>
+
+                <h3>Fat Shredder</h3>
+
+                <p>High-intensity interval training (HIIT) paired with metabolic conditioning.</p>
+
+            </div>
+
+            <div class="program-card" data-category="stamina" data-tilt>
+
+                <i class="fas fa-heartbeat"></i>
+
+                <h3>Stamina Pro</h3>
+
+                <p>Endurance focused training to increase VO2 max and cardiovascular efficiency.</p>
+
+            </div>
+
+            <div class="program-card" data-category="beginner" data-tilt>
+
+                <i class="fas fa-seedling"></i>
+
+                <h3>Foundations</h3>
+
+                <p>Perfect for newcomers. Focus on form, stability, and consistent habit building.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="pricing" style="background: #080808;">
+
+        <div class="section-title">
+
+            <h2>Membership <span class="accent">Plans</span></h2>
+
+        </div>
+
+
+
+        <div class="toggle-container">
+
+            <span>Monthly</span>
+
+            <div class="switch" id="price-switch">
+
+                <div class="circle"></div>
+
+            </div>
+
+            <span>Yearly (Save 20%)</span>
+
+        </div>
+
+
+
+        <div class="pricing-grid">
+
+            <div class="price-card">
+
+                <h3>Basic</h3>
+
+                <div class="amount">$<span class="price-val" data-monthly="49"
+                        data-yearly="39">49</span><span>/mo</span></div>
+
+                <ul style="list-style: none; color: var(--text-dim); margin-bottom: 30px;">
+
+                    <li>Gym Floor Access</li>
+
+                    <li>Locker Room</li>
+
+                    <li>1 Personal Session/mo</li>
+
+                </ul>
+
+                <a href="#" class="btn-main" style="background: transparent; border: 1px solid var(--primary);">Select
+
+                    Plan</a>
+
+            </div>
+
+
+
+            <div class="price-card popular" data-tilt>
+
+                <div
+                    style="position: absolute; top: 10px; right: 10px; background: var(--primary); padding: 5px 15px; font-size: 0.6rem; border-radius: 20px;">
+
+                    MOST POPULAR</div>
+
+                <h3>Pro</h3>
+
+                <div class="amount" style="color: var(--primary);">$<span class="price-val" data-monthly="89"
+                        data-yearly="69">89</span><span>/mo</span></div>
+
+                <ul style="list-style: none; margin-bottom: 30px;">
+
+                    <li>24/7 Access</li>
+
+                    <li>Group Classes</li>
+
+                    <li>5 Personal Sessions/mo</li>
+
+                    <li>Nutrition Plan</li>
+
+                </ul>
+
+                <a href="#" class="btn-main">Get Started</a>
+
+            </div>
+
+
+
+            <div class="price-card">
+
+                <h3>Elite</h3>
+
+                <div class="amount">$<span class="price-val" data-monthly="149"
+                        data-yearly="119">149</span><span>/mo</span></div>
+
+                <ul style="list-style: none; color: var(--text-dim); margin-bottom: 30px;">
+
+                    <li>All Pro Features</li>
+
+                    <li>Daily Private Coaching</li>
+
+                    <li>Spa & Recovery Access</li>
+
+                </ul>
+
+                <a href="#" class="btn-main" style="background: transparent; border: 1px solid var(--primary);">Select
+
+                    Plan</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="about">
+
+        <div class="section-title">
+
+            <h2>About <span class="accent">Us</span></h2>
+
+            <p>We build champions. Our gym is designed for serious transformation.</p>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="contact">
+
+        <div class="contact-container">
+
+            <div>
+
+                <h2>GET IN <span class="accent">TOUCH</span></h2>
+
+                <p style="margin-top: 20px; color: var(--text-dim);">Ready to transform? Send us a message and our lead
+
+                    trainer will reach out to schedule your assessment.</p>
+
+                <div style="margin-top: 40px;">
+
+                    <p><i class="fas fa-map-marker-alt color: var(--primary)"></i> 123 Power Ave, Iron City</p>
+
+                    <p><i class="fas fa-phone color: var(--primary)"></i> +1 (555) 000-IRON</p>
+
+                </div>
+
+            </div>
+
+            <form id="contact-form">
+
+                <div class="form-group">
+
+                    <input type="text" id="name" required>
+
+                    <label>Full Name</label>
+
+                </div>
+
+                <div class="form-group">
+
+                    <input type="email" id="email" required>
+
+                    <label>Email Address</label>
+
+                </div>
+
+                <div class="form-group">
+
+                    <textarea rows="4" id="message" required></textarea>
+
+                    <label>Message</label>
+
+                </div>
+
+                <button type="submit" class="btn-main" style="border: none; width: 100%;">Send Message</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <footer style="padding: 40px 10%; text-align: center; border-top: 1px solid var(--border-glass);">
+
+        <p>&copy; 2026 IRON FROGE FITNESS. DESIGNED BY <span style="color: var(--primary);">JAHH STUDIO</span></p>
+
+        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 20px;">
+
+            <a href="#" style="color: #fff;"><i class="fab fa-instagram"></i></a>
+
+            <a href="#" style="color: #fff;"><i class="fab fa-facebook"></i></a>
+
+            <a href="#" style="color: #fff;"><i class="fab fa-youtube"></i></a>
+
+        </div>
+
+    </footer>
+
+
+
+    <script>
+
+        // GSAP Plugins Registration
+
+        gsap.registerPlugin(ScrollTrigger);
+
+
+
+        // Custom Cursor
+
+        const cursor = document.querySelector('#cursor');
+
+        const follower = document.querySelector('#cursor-follower');
+
+
+
+        window.addEventListener('mousemove', (e) => {
+
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0 });
+
+            gsap.to(follower, { x: e.clientX - 15, y: e.clientY - 15, duration: 0.15 });
+
+        });
+
+
+
+        // Preloader
+
+        window.addEventListener('load', () => {
+
+            const tl = gsap.timeline();
+
+            tl.to('.loader-progress', { width: '100%', duration: 1 })
+
+                .to('#preloader', { yPercent: -100, duration: 0.8, ease: "power4.inOut" })
+
+                .from('.hero-content h1', { y: 100, opacity: 0, duration: 1, stagger: 0.2 }, "-=0.2");
+
+        });
+
+
+
+        // Navbar Scroll Effect
+
+        window.addEventListener('scroll', () => {
+
+            const nav = document.querySelector('nav');
+
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+
+            else nav.classList.remove('scrolled');
+
+        });
+
+
+
+        // Active Section Highlight
+
+        const sections = document.querySelectorAll('section');
+
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+
+
+        window.addEventListener('scroll', () => {
+
+            let current = '';
+
+            sections.forEach(section => {
+
+                const sectionTop = section.offsetTop;
+
+                if (pageYOffset >= sectionTop - 100) {
+
+                    current = section.getAttribute('id');
+
+                }
+
+            });
+
+            navLinks.forEach(a => {
+
+                a.classList.remove('active');
+
+                if (a.getAttribute('href').includes(current)) {
+
+                    a.classList.add('active');
+
+                }
+
+            });
+
+        });
+
+
+
+        // Dynamic Card Hover Lighting
+
+        document.querySelectorAll('.program-card').forEach(card => {
+
+            card.addEventListener('mousemove', e => {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = e.clientX - rect.left;
+
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--x', `${x}px`);
+
+                card.style.setProperty('--y', `${y}px`);
+
+            });
+
+        });
+
+
+
+        // Counter Animation
+
+        const counters = document.querySelectorAll('.counter');
+
+        counters.forEach(counter => {
+
+            ScrollTrigger.create({
+
+                trigger: counter,
+
+                onEnter: () => {
+
+                    const target = +counter.getAttribute('data-target');
+
+                    gsap.to(counter, {
+
+                        innerText: target,
+
+                        duration: 2,
+
+                        snap: { innerText: 1 },
+
+                        ease: "power2.out"
+
+                    });
+
+                }
+
+            });
+
+        });
+
+
+
+        // Program Filtering
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        const cards = document.querySelectorAll('.program-card');
+
+
+
+        filterBtns.forEach(btn => {
+
+            btn.addEventListener('click', () => {
+
+                filterBtns.forEach(b => b.classList.remove('active'));
+
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+
+
+                cards.forEach(card => {
+
+                    if (filter === 'all' || card.dataset.category === filter) {
+
+                        gsap.to(card, { scale: 1, opacity: 1, duration: 0.4, display: 'block' });
+
+                    } else {
+
+                        gsap.to(card, { scale: 0.8, opacity: 0, duration: 0.4, display: 'none' });
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+
+        // Pricing Toggle
+
+        const priceSwitch = document.querySelector('#price-switch');
+
+        const priceVals = document.querySelectorAll('.price-val');
+
+
+
+        priceSwitch.addEventListener('click', () => {
+
+            priceSwitch.classList.toggle('active');
+
+            const isYearly = priceSwitch.classList.contains('active');
+
+
+
+            priceVals.forEach(val => {
+
+                const target = isYearly ? val.dataset.yearly : val.dataset.monthly;
+
+                gsap.to(val, {
+
+                    innerText: target,
+
+                    duration: 0.4,
+
+                    snap: { innerText: 1 }
+
+                });
+
+            });
+
+        });
+
+
+
+        // Ripple Effect on Buttons
+
+        document.querySelectorAll('.btn-main').forEach(btn => {
+
+            btn.addEventListener('click', function (e) {
+
+                let x = e.clientX - e.target.offsetLeft;
+
+                let y = e.clientY - e.target.offsetTop;
+
+                let ripples = document.createElement('span');
+
+                ripples.className = 'ripple';
+
+                ripples.style.left = x + 'px';
+
+                ripples.style.top = y + 'px';
+
+                this.appendChild(ripples);
+
+                setTimeout(() => ripples.remove(), 600);
+
+            });
+
+        });
+
+
+
+        // Contact Form Animation
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+
+            e.preventDefault();
+
+
+
+            const name = document.getElementById('name').value;
+
+            const email = document.getElementById('email').value;
+
+            const message = document.getElementById('message').value;
+
+
+
+            const phoneNumber = "923188207485";
+
+
+
+            const whatsappMessage = `New Gym Inquiry 💪%0A%0A👤 Name: ${name}%0A📧 Email: ${email}%0A📝 Message: ${message}`;
+
+
+
+            const url = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+
+
+
+            window.open(url, '_blank');
+
+        });
+
+
+
+        // Magnetic Effect for Buttons
+
+        document.querySelectorAll('.magnetic').forEach(btn => {
+
+            btn.addEventListener('mousemove', (e) => {
+
+                const rect = btn.getBoundingClientRect();
+
+                const x = e.clientX - rect.left - rect.width / 2;
+
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3 });
+
+            });
+
+            btn.addEventListener('mouseleave', () => {
+
+                gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+
+            });
+
+        });
+
+
+
+        // 3D Tilt Initialization
+
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+
+            max: 15,
+
+            speed: 400,
+
+            glare: true,
+
+            "max-glare": 0.2,
+
+        });
+
+
+
+    </script>
+
+</body>
+
+
+
+</html>
